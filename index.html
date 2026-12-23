@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>POS Tally Sheet - KDKMP</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <h1>POS Tally Sheet</h1>
+      <span id="itemCount" class="muted">0 item</span>
+    </div>
+    <div class="actions">
+      <button id="undoBtn" type="button" disabled>Undo</button>
+      <button id="resetBtn" type="button" class="danger-outline">Reset</button>
+      <button id="copyBtn" type="button" class="primary">Copy Qty (Sell)</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="controls">
+      <input
+        id="searchInput"
+        type="search"
+        placeholder="Ketik nama produk... (contoh: indomie, rendang, milk)"
+        autocomplete="off"
+      />
+      <label class="toggle">
+        <input id="onlyPositiveToggle" type="checkbox" />
+        <span>Hanya yang &gt; 0</span>
+      </label>
+    </section>
+
+    <section class="recent-bar" aria-label="Item terakhir">
+      <span class="recent-label">Terakhir:</span>
+      <div id="recentList" class="recent-list">
+        <span class="muted">Belum ada</span>
+      </div>
+    </section>
+
+    <section id="productList" class="product-list" aria-live="polite"></section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
